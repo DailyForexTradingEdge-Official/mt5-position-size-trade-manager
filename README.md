@@ -1,6 +1,6 @@
 # MT5 Position Size Calculator & Intraday Risk Trade Manager (`MQL5` + `MQL4` + Web App)
 
-[![Live Web Calculator](https://img.shields.io/badge/Launch_Web_App-Forex_&_XAUUSD_Position_Size_Calculator-059669?style=for-the-badge)](https://dailyforextradingedge.github.io/mt5-position-size-trade-manager/)
+[![Live Web Calculator](https://img.shields.io/badge/Launch_Web_App-Forex_&_XAUUSD_Position_Size_Calculator-059669?style=for-the-badge)](https://dailyforextradingedge-official.github.io/mt5-position-size-trade-manager/)
 [![Official Desk](https://img.shields.io/badge/Engineered_By-DailyForexTradingEdge.com-047857?style=for-the-badge)](https://dailyforextradingedge.com/)
 [![Prop Firm Edition](https://img.shields.io/badge/Prop_Firm_Edition-Prop_Firm_Legend_EA-D97706?style=for-the-badge)](https://dailyforextradingedge.com/prop-firm-legend-ea/)
 [![License: MIT](https://img.shields.io/badge/License-MIT_Open_Source-blue?style=for-the-badge)](LICENSE)
@@ -13,7 +13,7 @@ Clean, zero-ad, institutional-grade **MetaTrader 5 Position Size Calculator & On
 
 Need to calculate exact lot sizing, `1:20` / `1:30` retail margin requirements, or FTMO/FundedNext daily loss buffers right in your browser?
 
-👉 **[Open the Live Forex, AUDCAD & XAUUSD Position Size Calculator (GitHub Pages) →](https://dailyforextradingedge.github.io/mt5-position-size-trade-manager/)**
+👉 **[Open the Live Forex, AUDCAD & XAUUSD Position Size Calculator (GitHub Pages) →](https://dailyforextradingedge-official.github.io/mt5-position-size-trade-manager/)**
 
 ---
 
