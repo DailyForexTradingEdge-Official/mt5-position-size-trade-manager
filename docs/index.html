@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forex, AUDCAD & XAUUSD Position Size Calculator | Prop Firm Daily Loss & MT5 Margin Tool</title>
+  <meta name="description" content="Free institutional Forex & Gold (XAUUSD) Lot Size Calculator with 1:20/1:30 retail margin checks and Prop Firm (FTMO/FundedNext) daily loss buffer math. Engineered by Daily Forex Trading Edge (Seagull EA).">
+  <link rel="canonical" href="https://dailyforextradingedge.github.io/mt5-position-size-trade-manager/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DFTE Forex, AUDCAD & XAUUSD Position Size & Prop-Firm Risk Calculator",
+    "url": "https://dailyforextradingedge.github.io/mt5-position-size-trade-manager/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "Daily Forex Trading Edge",
+      "url": "https://dailyforextradingedge.com/",
+      "sameAs": [
+        "https://dailyforextradingedge.com/seagull-ea/",
+        "https://dailyforextradingedge.com/seagull-ea-review/",
+        "https://github.com/DailyForexTradingEdge"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --emerald: #059669;
+      --emerald-dark: #064E3B;
+      --emerald-light: #ECFDF5;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #F8FAFC;
+      color: var(--slate-900);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #042F24 0%, #064E3B 100%);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      border-bottom: 2px solid var(--emerald);
+    }
+    .topbar a { color: #FDE047; font-weight: 700; text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 18px 60px; }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .badge {
+      display: inline-block;
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid #A7F3D0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+    .sub { color: var(--slate-500); max-width: 720px; margin: 0 auto; font-size: 15px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 14px; }
+    label { font-size: 12.5px; font-weight: 700; color: var(--slate-700); margin-bottom: 6px; }
+    input, select {
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-900);
+      background: #FFFFFF;
+    }
+    input:focus, select:focus { outline: 2px solid var(--emerald); border-color: var(--emerald); }
+
+    .res-box {
+      background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-top: 4px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lot-hero {
+      background: rgba(5, 150, 105, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .lot-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #A7F3D0; font-weight: 700; }
+    .lot-val { font-size: 40px; font-weight: 900; color: #34D399; line-height: 1.15; margin: 4px 0; }
+    .lot-units { font-size: 13px; color: #CBD5E1; }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      font-size: 13.8px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-k { color: #94A3B8; }
+    .stat-v { font-weight: 700; color: #F8FAFC; }
+
+    .suite-title { text-align: center; font-size: 22px; margin: 10px 0 18px; }
+    .suite-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .suite-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--emerald);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .suite-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .suite-card p { margin: 0 0 14px; font-size: 13.3px; color: var(--slate-700); }
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid #A7F3D0;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .btn-link:hover { background: #D1FAE5; }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+    footer a { color: var(--emerald-dark); font-weight: 700; }
+    @media (max-width: 820px) {
+      .calc-grid, .suite-grid, .field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  Open-Source Quantitative Risk Utility by <strong>Daily Forex Trading Edge</strong> &bull;
+  <a href="https://dailyforextradingedge.com/seagull-ea-review/">Inspect Verified +4,000+ &amp; +1,000+ Net-Pip MT5 Live Audits &rarr;</a>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">Zero Ads &bull; MT4 / MT5 &bull; Prop Firm &amp; 1:20–1:50 Margin Ready</span>
+    <h1>Forex, AUDCAD &amp; Gold (XAUUSD) Position Size Calculator</h1>
+    <p class="sub">
+      Compute exact normalized lot sizing, broker hard stop-loss cash risk, required margin under 1:20–1:500 leverage, and FTMO / FundedNext intraday daily loss capacity in real time.
+    </p>
+  </div>
+
+  <div class="calc-grid">
+    <div class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="pair">Instrument / Currency Pair</label>
+          <select id="pair">
+            <option value="AUDCAD" data-pipval="7.35" data-notional="66000">AUDCAD (G10 Commodity Cross)</option>
+            <option value="EURUSD" data-pipval="10.00" data-notional="105000">EURUSD (Forex Major)</option>
+            <option value="GBPUSD" data-pipval="10.00" data-notional="127000">GBPUSD (Forex Major)</option>
+            <option value="USDJPY" data-pipval="6.65" data-notional="100000">USDJPY (Forex Major)</option>
+            <option value="USDCAD" data-pipval="7.35" data-notional="100000">USDCAD (Forex Major)</option>
+            <option value="AUDUSD" data-pipval="10.00" data-notional="66000">AUDUSD (Forex Major)</option>
+            <option value="NZDCAD" data-pipval="7.35" data-notional="60000">NZDCAD (Cross Pair)</option>
+            <option value="XAUUSD" data-pipval="10.00" data-notional="265000">XAUUSD — Gold (100 oz, $0.10 pip)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="balance">Account Equity / Balance (USD)</label>
+          <input type="number" id="balance" value="10000" min="100" step="100">
+        </div>
+
+        <div class="field">
+          <label for="riskPct">Risk Per Trade (%)</label>
+          <input type="number" id="riskPct" value="1.0" min="0.1" max="20" step="0.1">
+        </div>
+
+        <div class="field">
+          <label for="slPips">Hard Stop-Loss Distance (Pips)</label>
+          <input type="number" id="slPips" value="25" min="1" step="1">
+        </div>
+
+        <div class="field">
+          <label for="leverage">Account Leverage</label>
+          <select id="leverage">
+            <option value="20">1:20 (US / Strict Retail Cap)</option>
+            <option value="30" selected>1:30 (EU / UK / ASIC Retail)</option>
+            <option value="50">1:50 (US NFA Major Cap)</option>
+            <option value="100">1:100 (Standard Prop Firm Challenge)</option>
+            <option value="500">1:500 (High-Margin Global)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dailyCap">Prop Firm Daily Loss Limit (%)</label>
+          <input type="number" id="dailyCap" value="4.0" min="1.0" max="20.0" step="0.5">
+        </div>
+      </div>
+
+      <p style="font-size:12.3px;color:#64748B;margin:8px 0 0;">
+        <strong>Engineering Tip:</strong> Always register a physical hard stop-loss directly on the broker matching server rather than relying solely on local terminal memory, and keep an intraday equity buffer (e.g., <code>3.2%–3.5%</code> lock ahead of a <code>4.0%</code> prop daily limit).
+      </p>
+    </div>
+
+    <div class="card res-box">
+      <div>
+        <div class="lot-hero">
+          <div class="lot-lbl">Recommended MT4 / MT5 Volume</div>
+          <div class="lot-val" id="outLots">0.54 Lots</div>
+          <div class="lot-units" id="outSubLots">5.4 Mini Lots &bull; 54 Micro Lots</div>
+        </div>
+
+        <div class="stat-row">
+          <span class="stat-k">Cash at Risk (1 Hard SL Hit)</span>
+          <span class="stat-v" id="outRiskCash">$100.00</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">Estimated Margin Required</span>
+          <span class="stat-v" id="outMargin">$1,188.00</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">Daily Loss Limit Allowance</span>
+          <span class="stat-v" id="outDailyCash">$400.00 (4.0%)</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">Max Full-SL Losses Before Daily Lock</span>
+          <span class="stat-v" id="outBufferTrades">4.0 Consecutive Losses</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;text-align:center;">
+        <a href="https://github.com/DailyForexTradingEdge/mt5-position-size-trade-manager" style="color:#6EE7B7;font-size:12.5px;font-weight:700;">
+          &darr; Download Free MT5 On-Chart Trade Manager (.mq5) Source Code on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="suite-title">Engineered by the Quantitative Desk Behind Seagull EA (`v1.92`)</h2>
+  <div class="suite-grid">
+    <div class="suite-card">
+      <div>
+        <h3>1. Seagull EA (Flagship MT5)</h3>
+        <p>Autonomous multi-timeframe <code>AUDCAD</code> (M1, M15 &amp; M30 from one M1 chart) + Server-Side Python D1 macro/holiday gating. Zero grid, zero martingale, physical server hard SLs.</p>
+      </div>
+      <a class="btn-link" href="https://dailyforextradingedge.com/seagull-ea/">Explore Seagull EA &amp; Free Partner License &rarr;</a>
+    </div>
+
+    <div class="suite-card">
+      <div>
+        <h3>2. Prop Firm Legend EA</h3>
+        <p>Dedicated <code>AUDCAD M1</code> build for FTMO, FundedNext &amp; 160+ MT5 prop rulebooks—enforcing sub-second <code>&lt;4.0%</code> intraday daily-loss equity locks &amp; <code>Magic = 0</code> hygiene.</p>
+      </div>
+      <a class="btn-link" href="https://dailyforextradingedge.com/prop-firm-legend-ea/">View Prop Challenge Matrix &rarr;</a>
+    </div>
+
+    <div class="suite-card">
+      <div>
+        <h3>3. FIFO Adaptive EA (US / 1:20)</h3>
+        <p>Chronological oldest-first US NFA Rule 2-43(b) FIFO queue &amp; dynamic no-hedging for Oanda, Forex.com, IG US / Tastyfx &amp; 1:20–1:50 margin caps.</p>
+      </div>
+      <a class="btn-link" href="https://dailyforextradingedge.com/fifo-adaptive-ea/">Explore US FIFO Architecture &rarr;</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <a href="https://dailyforextradingedge.com/">Daily Forex Trading Edge</a> (Led by Dr. Yue Wang, UK STA <em>Market Technician</em> Issue 90).
+    &bull; <a href="https://dailyforextradingedge.com/seagull-ea-review/">Live Performance Audit &amp; 100 M1 Charts</a>
+    &bull; <a href="https://dailyforextradingedge.com/research/">Quantitative Research Lab</a><br>
+    <span>Risk Disclosure: Foreign exchange and CFD trading carry a high level of risk and may not be suitable for all investors. Calculator figures use approximate USD cross conversion rates for educational sizing estimation.</span>
+  </footer>
+</div>
+
+<script>
+  function recalculate() {
+    const pairSel = document.getElementById('pair');
+    const opt = pairSel.options[pairSel.selectedIndex];
+    const pipValPerLot = parseFloat(opt.getAttribute('data-pipval')) || 10.0;
+    const notionalPerLot = parseFloat(opt.getAttribute('data-notional')) || 100000;
+
+    const balance = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
+    const riskPct = Math.max(0.01, parseFloat(document.getElementById('riskPct').value) || 1.0);
+    const slPips = Math.max(0.5, parseFloat(document.getElementById('slPips').value) || 25);
+    const leverage = Math.max(1, parseFloat(document.getElementById('leverage').value) || 30);
+    const dailyCap = Math.max(0.5, parseFloat(document.getElementById('dailyCap').value) || 4.0);
+
+    const riskCash = balance * (riskPct / 100.0);
+    const lossPerLot = slPips * pipValPerLot;
+    let lots = lossPerLot > 0 ? Math.floor((riskCash / lossPerLot) * 100) / 100 : 0.01;
+    if (lots < 0.01 && balance > 0) lots = 0.01;
+
+    const reqMargin = (lots * notionalPerLot) / leverage;
+    const dailyCash = balance * (dailyCap / 100.0);
+    const maxLosses = riskCash > 0 ? (dailyCash / riskCash) : 0;
+
+    document.getElementById('outLots').textContent = lots.toFixed(2) + ' Lots';
+    document.getElementById('outSubLots').textContent =
+      (lots * 10).toFixed(1) + ' Mini Lots \u2022 ' + Math.round(lots * 100) + ' Micro Lots';
+    document.getElementById('outRiskCash').textContent = '$' + riskCash.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    document.getElementById('outMargin').textContent = '$' + reqMargin.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' (1:' + leverage + ')';
+    document.getElementById('outDailyCash').textContent = '$' + dailyCash.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' (' + dailyCap.toFixed(1) + '%)';
+    document.getElementById('outBufferTrades').textContent = maxLosses.toFixed(1) + ' Full-SL Trades';
+  }
+
+  document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', recalculate));
+  recalculate();
+</script>
+</body>
+</html>
