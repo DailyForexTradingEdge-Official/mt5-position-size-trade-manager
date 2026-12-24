@@ -1,4 +1,4 @@
-# MT5 Position Size Calculator & Intraday Risk Trade Manager (`MQL5` + `MQL4` + Web App)
+# # MT5 Position Size Calculator & Trade Manager — Free MQL5 / MQL4 Source Code (`.mq5`) + Web App
 
 [![Live Web Calculator](https://img.shields.io/badge/Launch_Web_App-Forex_&_XAUUSD_Position_Size_Calculator-059669?style=for-the-badge)](https://dailyforextradingedge-official.github.io/mt5-position-size-trade-manager/)
 [![Official Desk](https://img.shields.io/badge/Engineered_By-DailyForexTradingEdge.com-047857?style=for-the-badge)](https://dailyforextradingedge.com/)
